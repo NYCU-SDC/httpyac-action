@@ -55,5 +55,5 @@ The action:
 - With `changed-files-path`, `scenarios-path/manifest.yaml` must exist.
 - `env` lines that are empty, commented, or missing `=` are ignored.
 - The action runs on Node.js 24 from the prebuilt `dist/index.js`. Use `releases/v1`, which holds the bundle. `main` does not contain `dist/`.
-- Pushing a `v1.x.y` tag runs `.github/workflows/release.yml`. It builds `dist/` and adds a commit on top of `releases/v1`.
+- Pushing a `v1.x.y` tag runs `.github/workflows/release.yml`. It builds `dist/`, adds a commit on top of `releases/v1`, and tags that commit as `releases/v1.x.y`. Pin to `@releases/v1.x.y` to stay on one release.
 - To verify the bundle locally, run `npm ci && npm run build`.
