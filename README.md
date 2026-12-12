@@ -25,7 +25,7 @@ from `scenarios-path/smoke` when the `smoke` journey is selected.
 
 ```yaml
 - name: Run httpYac tests
-  uses: ./httpyac-action
+  uses: NYCU-SDC/httpyac-action@releases/v1
   with:
     scenarios-path: ./scenarios
     changed-files-path: ./changed-files.json
@@ -54,4 +54,6 @@ The action:
 - Without `changed-files-path`, all discovered user journeys are run.
 - With `changed-files-path`, `scenarios-path/manifest.yaml` must exist.
 - `env` lines that are empty, commented, or missing `=` are ignored.
-- The bundled action runtime uses Node.js 20.
+- The action runs on Node.js 24 from the prebuilt `dist/index.js`. Use `releases/v1`, which holds the bundle. `main` does not contain `dist/`.
+- Pushing a `v1.x.y` tag runs `.github/workflows/release.yml`. It builds `dist/` and adds a commit on top of `releases/v1`.
+- To verify the bundle locally, run `npm ci && npm run build`.

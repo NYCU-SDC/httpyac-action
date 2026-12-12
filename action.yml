@@ -30,5 +30,5 @@ inputs:
       LOGIN_USER_ID=00000000-0000-0000-0000-000000000001
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
