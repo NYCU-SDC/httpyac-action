@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const core = require('@actions/core');
+const coreModule = import('@actions/core');
 const fs = require('fs').promises;
 const path = require('path');
 const { findJourneysYaml, findSmokeHttpFiles, parseJourneyYaml, runHttpYacTest } = require('./executor');
@@ -47,6 +47,7 @@ function parseEnvInput(envInput) {
 }
 
 async function main() {
+  const core = await coreModule;
   const scenariosPath = core.getInput('scenarios-path', { required: true });
   const outputDir = core.getInput('output-dir', { required: false }) || './httpyac-results';
   const changedFilesPath = core.getInput('changed-files-path', { required: false });
@@ -230,7 +231,8 @@ async function main() {
 
   console.log(`   Summary generated: ${summaryPath}`);
 }
-main().catch(err => {
+main().catch(async err => {
+  const core = await coreModule;
   core.setFailed(err.message);
   console.error(err.stack);
 });
