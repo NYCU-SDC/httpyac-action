@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
-const core = require('@actions/core');
-const fs = require('fs').promises;
-const path = require('path');
-const { findJourneysYaml, findSmokeHttpFiles, parseJourneyYaml, runHttpYacTest } = require('./executor');
-const { loadReports, buildMarkdownSummary, writeSummary } = require('./reporter');
-const { isTestFailed, isErrorResult } = require('./error-types');
-const { selectJourneys } = require('./selector');
+import * as core from '@actions/core';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { findJourneysYaml, findSmokeHttpFiles, parseJourneyYaml, runHttpYacTest } from './executor.js';
+import { loadReports, buildMarkdownSummary, writeSummary } from './reporter.js';
+import { isTestFailed, isErrorResult } from './error-types.js';
+import { selectJourneys } from './selector.js';
 
 const HTTPYAC_VERSION = '6.16.7';
 

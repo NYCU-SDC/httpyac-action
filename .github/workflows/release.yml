@@ -1,0 +1,50 @@
+name: Release bundle
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tag
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build bundle
+        run: npm run build
+
+      - name: Publish bundle to releases branch
+        env:
+          TAG: ${{ github.ref_name }}
+          BUNDLE_DIR: ${{ runner.temp }}/bundle
+          GIT_AUTHOR_NAME: 'github-actions[bot]'
+          GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_COMMITTER_NAME: 'github-actions[bot]'
+          GIT_COMMITTER_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+        run: |
+          branch="releases/${TAG%%.*}"
+          tag_sha="$(git rev-parse HEAD)"
+          rm -rf "$BUNDLE_DIR" && mv dist "$BUNDLE_DIR"
+          git fetch --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}" 2>/dev/null || true
+          git switch -q -C "$branch" "$(git rev-parse -q --verify "refs/remotes/origin/${branch}" || echo "$tag_sha")"
+          git read-tree --reset -u "$tag_sha"
+          rm -rf dist && mv "$BUNDLE_DIR" dist
+          git add -f dist
+          git diff --cached --quiet || git commit -q -m "build: bundle ${TAG} into ${branch}"
+          git push -q origin "$branch"
