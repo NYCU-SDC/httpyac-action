@@ -47,4 +47,5 @@ jobs:
           rm -rf dist && mv "$BUNDLE_DIR" dist
           git add -f dist
           git diff --cached --quiet || git commit -q -m "build: bundle ${TAG} into ${branch}"
-          git push -q origin "$branch"
+          git tag -f "releases/${TAG}"
+          git push -q origin "$branch" "refs/tags/releases/${TAG}"
