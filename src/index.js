@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
-const coreModule = import('@actions/core');
-const fs = require('fs').promises;
-const path = require('path');
-const { findJourneysYaml, findSmokeHttpFiles, parseJourneyYaml, runHttpYacTest } = require('./executor');
-const { loadReports, buildMarkdownSummary, writeSummary } = require('./reporter');
-const { isTestFailed, isErrorResult } = require('./error-types');
-const { selectJourneys } = require('./selector');
+import * as core from '@actions/core';
+import { promises as fs } from 'fs';
+import path from 'path';
+import { findJourneysYaml, findSmokeHttpFiles, parseJourneyYaml, runHttpYacTest } from './executor.js';
+import { loadReports, buildMarkdownSummary, writeSummary } from './reporter.js';
+import { isTestFailed, isErrorResult } from './error-types.js';
+import { selectJourneys } from './selector.js';
 
 const HTTPYAC_VERSION = '6.16.7';
 
@@ -47,7 +47,6 @@ function parseEnvInput(envInput) {
 }
 
 async function main() {
-  const core = await coreModule;
   const scenariosPath = core.getInput('scenarios-path', { required: true });
   const outputDir = core.getInput('output-dir', { required: false }) || './httpyac-results';
   const changedFilesPath = core.getInput('changed-files-path', { required: false });
@@ -231,8 +230,7 @@ async function main() {
 
   console.log(`   Summary generated: ${summaryPath}`);
 }
-main().catch(async err => {
-  const core = await coreModule;
+main().catch(err => {
   core.setFailed(err.message);
   console.error(err.stack);
 });
