@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build bundle
+        run: npm run build
+
+      - name: Check bundle is a single file
+        run: test "$(ls dist/*.js | wc -l)" -eq 1
+
+      - name: Check missing input fails with an error annotation
+        run: |
+          set +e
+          env -i "$(command -v node)" dist/index.js > missing-input.log 2>&1
+          code=$?
+          cat missing-input.log
+          test "$code" -eq 1
+          grep -q '::error::Input required and not supplied: scenarios-path' missing-input.log
