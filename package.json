@@ -1,6 +1,6 @@
 {
   "name": "httpyac-action",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "GitHub Actions for executing httpYac tests and generating reports",
   "main": "dist/index.js",
   "packageManager": "pnpm@12.24.0",
