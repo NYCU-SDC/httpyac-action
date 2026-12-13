@@ -53,7 +53,6 @@ jobs:
       group: release
       cancel-in-progress: false
     env:
-      BUNDLE_DIR: ${{ runner.temp }}/bundle
       GIT_AUTHOR_NAME: 'github-actions[bot]'
       GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
       GIT_COMMITTER_NAME: 'github-actions[bot]'
@@ -80,6 +79,7 @@ jobs:
             echo "VERSION=${version}"
             echo "TAG=releases/v${version}"
             echo "BRANCH=releases/v${version%%.*}"
+            echo "BUNDLE_DIR=${RUNNER_TEMP}/bundle"
           } >> "$GITHUB_ENV"
 
       - name: Check whether this version is already released
