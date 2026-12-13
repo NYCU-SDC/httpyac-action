@@ -1,8 +1,9 @@
 {
   "name": "httpyac-action",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "description": "GitHub Actions for executing httpYac tests and generating reports",
   "main": "dist/index.js",
+  "packageManager": "pnpm@12.24.0",
   "scripts": {
     "build": "ncc build src/index.js -o dist --license licenses.txt"
   },
