@@ -64,6 +64,6 @@ The bundle is published to the `releases/v1` branch. Reference it in one of two 
 - `uses: NYCU-SDC/httpyac-action@releases/v1` follows the latest v1 release.
 - `uses: NYCU-SDC/httpyac-action@releases/v1.1.0` stays on one release.
 
-A push to `main` runs `.github/workflows/release.yml`. If the version in `package.json` has no release yet, the workflow builds `dist/`, adds a commit on top of `releases/v1`, and tags that commit as `releases/vX.Y.Z`. Pushes that do not change the version do nothing.
+A push to `main` runs `.github/workflows/ci.yml`. The `release` job starts only after the `build` job (CI) passes. If the version in `package.json` has no release yet, it builds `dist/`, adds a commit on top of `releases/v1`, and tags that commit as `releases/vX.Y.Z`. Pushes that do not change the version do nothing.
 
 To release a new version, bump `version` in `package.json` in your pull request. Releases only run in the upstream repository, `NYCU-SDC/httpyac-action`.
